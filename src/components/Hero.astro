@@ -113,13 +113,13 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
   }
 
   .hero--students .hero__photo {
-    position: static;
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    max-width: 900px;
-    height: auto;
-    aspect-ratio: 2048 / 658;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
     animation: none;
   }
 
@@ -248,7 +248,7 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
   }
 
   @keyframes student-photo-pan {
-    from { transform: scale(0.97) translateX(-1%); }
-    to { transform: scale(0.97) translateX(1%); }
+    from { object-position: left top; }
+    to { object-position: right top; }
   }
 </style>

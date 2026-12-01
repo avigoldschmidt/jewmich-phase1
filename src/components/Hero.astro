@@ -107,13 +107,19 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
   .hero--students .hero__plane {
     height: clamp(13rem, 42vw, 18rem);
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero--students .hero__photo {
-    position: absolute;
-    inset: 0;
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    aspect-ratio: 2048 / 658;
     object-fit: contain;
-    object-position: center;
     animation: none;
   }
 
@@ -242,7 +248,7 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
   }
 
   @keyframes student-photo-pan {
-    from { transform: scale(0.97); }
-    to { transform: scale(1); }
+    from { transform: scale(0.97) translateX(-1%); }
+    to { transform: scale(0.97) translateX(1%); }
   }
 </style>

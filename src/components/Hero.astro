@@ -104,8 +104,16 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
     animation: hero-settle 1.25s var(--ease) both;
   }
 
+  .hero--students .hero__plane {
+    min-height: 0;
+    background: var(--color-ink);
+  }
+
   .hero--students .hero__photo {
-    object-position: center 42%;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    animation: none;
   }
 
   .hero--community .hero__photo {
@@ -213,8 +221,17 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
       padding-block: clamp(3.5rem, 10vh, 5.5rem);
     }
 
+    .hero--students .hero__plane {
+      left: min(42vw, 36rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .hero--students .hero__photo {
-      object-position: 68% 42%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .hero--community .hero__photo {

@@ -104,8 +104,23 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
     animation: hero-settle 1.25s var(--ease) both;
   }
 
+  .hero--students .hero__plane {
+    height: clamp(13rem, 42vw, 18rem);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .hero--students .hero__photo {
-    object-position: center 42%;
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    animation: none;
   }
 
   .hero--community .hero__photo {
@@ -213,12 +228,27 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
       padding-block: clamp(3.5rem, 10vh, 5.5rem);
     }
 
+    .hero--students .hero__plane {
+      height: auto;
+      left: min(42vw, 36rem);
+    }
+
     .hero--students .hero__photo {
-      object-position: 68% 42%;
+      object-position: center;
     }
 
     .hero--community .hero__photo {
       object-position: 62% 38%;
     }
+  }
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .hero--students .hero__photo {
+      animation: student-photo-pan 30s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes student-photo-pan {
+    from { object-position: left top; }
+    to { object-position: right top; }
   }
 </style>

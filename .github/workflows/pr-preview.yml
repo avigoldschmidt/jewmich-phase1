@@ -43,6 +43,7 @@ jobs:
           branch: gh-pages
           folder: dist
           target-folder: pr/${{ github.event.pull_request.number }}
+          force: false
           clean: true
           commit-message: 'Preview PR #${{ github.event.pull_request.number }} (${{ github.sha }})'
 

@@ -9,7 +9,7 @@ interface Props {
 
 const { title, description, canonicalPath } = Astro.props;
 const siteName = 'Chabad House of Ann Arbor';
-const fullTitle = title.includes('Chabad') || title.includes('JewMich')
+const fullTitle = title.includes('Chabad')
   ? title
   : `${title} · ${siteName}`;
 const canonical = canonicalPath

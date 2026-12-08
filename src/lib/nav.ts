@@ -59,7 +59,7 @@ export const SHARED_FOOTER_LINKS: NavItem[] = FOOTER_GROUPS.flatMap((g) => g.lin
 
 export const SITE = {
   name: 'Chabad House of Ann Arbor',
-  studentBrand: 'JewMich',
+  studentBrand: 'Chabad at Michigan',
   communityBrand: 'Chabad Ann Arbor',
   addressLines: ['715 Hill Street', 'Ann Arbor, MI 48104'],
   addressShort: '715 Hill St',

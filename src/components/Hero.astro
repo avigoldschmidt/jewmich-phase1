@@ -123,8 +123,16 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
     animation: none;
   }
 
+  .hero--community .hero__plane {
+    height: clamp(13rem, 42vw, 18rem);
+    overflow: hidden;
+  }
+
   .hero--community .hero__photo {
-    object-position: center 38%;
+    position: absolute;
+    inset: 0;
+    object-position: 36% 42%;
+    animation: none;
   }
 
   .hero__fallback {
@@ -237,8 +245,13 @@ const resolvedImage = imageSrc ? withBase(imageSrc) : undefined;
       object-position: center;
     }
 
+    .hero--community .hero__plane {
+      height: auto;
+      left: min(42vw, 36rem);
+    }
+
     .hero--community .hero__photo {
-      object-position: 62% 38%;
+      object-position: 36% 42%;
     }
   }
   @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {

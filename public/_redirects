@@ -17,16 +17,6 @@
 /passover         /students/holidays  301
 /megachallah/     /students/holidays  301
 /megachallah      /students/holidays  301
-/latkefest/       /students/holidays  301
-/latkefest        /students/holidays  301
-/sinaischolars/   /students/learn  301
-/sinaischolars    /students/learn  301
-/yourisrael/      /students/learn  301
-/yourisrael       /students/learn  301
-/studycenter/     /students/learn  301
-/studycenter      /students/learn  301
-/birthright/      /students/trips  301
-/birthright       /students/trips  301
 /birthrightold/   /students/trips  301
 /birthrightold    /students/trips  301
 /birthrightmay25/ /students/trips  301
@@ -37,8 +27,6 @@
 /brazildep        /students/trips  301
 /brazilinfo/      /students/trips  301
 /brazilinfo       /students/trips  301
-/soup/            /students/parents  301
-/soup             /students/parents  301
 /mythandfact/     /myth-and-fact  301
 /mythandfact      /myth-and-fact  301
 
@@ -49,20 +37,10 @@
 /chometzcc        /community/holidays  301
 /lulavset/        /community/holidays  301
 /lulavset         /community/holidays  301
-/passovercom/     /community/holidays  301
-/passovercom      /community/holidays  301
 /jli/             /community/learn  301
 /jli              /community/learn  301
 /jwc/             /community/learn  301
 /jwc              /community/learn  301
-/culinary/        /community/learn  301
-/culinary         /community/learn  301
-/happiness/       /community/learn  301
-/happiness        /community/learn  301
-/mikvah/          /community/jewish-life  301
-/mikvah           /community/jewish-life  301
-/mezuzah/         /community/jewish-life  301
-/mezuzah          /community/jewish-life  301
 /kosher/          /community/jewish-life#kosher-in-ann-arbor  301
 /kosher           /community/jewish-life#kosher-in-ann-arbor  301
 /ask/             /community/jewish-life  301
@@ -90,18 +68,8 @@
 /wishlist         /donate  301
 /kiddush/         /donate  301
 /kiddush          /donate  301
-/kiddushmain/     /donate  301
-/kiddushmain      /donate  301
 /kiddushreserve/  /donate  301
 /kiddushreserve   /donate  301
-/donatemiles/     /donate  301
-/donatemiles      /donate  301
-/donateyourcar/   /donate  301
-/donateyourcar    /donate  301
-/sponsorshabbat/  /donate  301
-/sponsorshabbat   /donate  301
-/lifeandlegacy/   /donate  301
-/lifeandlegacy    /donate  301
 /events/          /events  301
 /event-register-via-zeffy/ /events  301
 /event-register-via-zeffy  /events  301
@@ -156,6 +124,12 @@ https://www.chabadannarbor.com/   /home/community  200!
 # NEVER redirect (documented; listed so editors do not add them):
 # /shabbat/ /highholidayregister/ /highholidayregistercom/ /sukkot/
 # /signup/ /remove/ /payment/ /visitingform/ /contact/ (form POST)
-# /form-process-* /charitybox/ /donatemiles/ (if still processing — prefer keep WP)
-# Note: some public form paths also have content homes; CTAs link to jewmich.com
-# until DNS cutover strategy is confirmed. Do not 301 those form URLs.
+# /form-process-* /charitybox/
+# Live form URLs still used by src/data/actions.ts — do not 301:
+# /latkefest/ /mega-challah-bake-form/ /purimgift/ /passovercom/
+# /sinaischolars/ /yourisrael/ /studycenter/ /birthright/ /soup/
+# /culinary/ /happiness/ /mikvah/ /mezuzah/ /membership/
+# /sponsorshabbat/ /kiddushmain/ /lifeandlegacy/ /donateyourcar/ /donatemiles/
+# /chabad-hebrew-school-student-application/ /dinner-in-the-sukkah-2nd-night/
+# /eventregister/ /challahlist/
+# CTAs link to jewmich.com until DNS cutover. Do not 301 those form URLs.

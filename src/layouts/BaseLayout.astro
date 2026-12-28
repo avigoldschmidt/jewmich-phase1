@@ -28,6 +28,26 @@ const { title, description, audience, canonicalPath } = Astro.props;
       canonicalPath={canonicalPath}
     />
     <slot name="head" />
+    <script is:inline define:vars={{ pageAudience: audience }}>
+      (function () {
+        var page = pageAudience;
+        var stored = null;
+        try {
+          stored = sessionStorage.getItem('jm-audience');
+        } catch (e) {}
+        var side = 'students';
+        if (page === 'community' || page === 'youth') side = 'community';
+        else if (page === 'students') side = 'students';
+        else if (stored === 'community' || stored === 'students') side = stored;
+        document.documentElement.setAttribute('data-side', side);
+        document.documentElement.setAttribute('data-page-audience', page);
+        if (page === 'students' || page === 'community' || page === 'youth') {
+          try {
+            sessionStorage.setItem('jm-audience', side);
+          } catch (e) {}
+        }
+      })();
+    </script>
   </head>
   <body>
     <div class="site-shell">

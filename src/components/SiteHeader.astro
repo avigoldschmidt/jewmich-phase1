@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { audience } = Astro.props;
+const isShared = audience === 'shared';
 const nav = navForAudience(audience);
 const homeHref = withBase(homeForAudience(audience));
 const isStudent = !(audience === 'community' || audience === 'youth');
@@ -23,38 +24,115 @@ const audienceDescription = isStudent
   : 'Serving the greater Ann Arbor community';
 const mobilePrimary = primaryMobileLink(audience);
 const menuId = 'site-primary-menu';
+const studentHome = withBase(SITE.homes.students);
+const communityHome = withBase(SITE.homes.community);
+const studentNav = navForAudience('students');
+const communityNav = navForAudience('community');
+const studentMobile = primaryMobileLink('students');
+const communityMobile = primaryMobileLink('community');
 ---
 
-<header class:list={['site-header', isStudent ? 'site-header--students' : 'site-header--community']}>
+<header
+  class:list={[
+    'site-header',
+    isShared
+      ? 'site-header--shared'
+      : isStudent
+        ? 'site-header--students'
+        : 'site-header--community',
+  ]}
+  data-page-audience={audience}
+  data-pagefind-ignore
+>
   <div class="site-header__inner container">
     <div class="site-header__bar">
-      <a class="site-header__brand" href={homeHref}>
-        <span class="site-header__mark" aria-hidden="true">
-          <img
-            src={withBase('/images/brand/chabad-flame.png')}
-            width="24"
-            height="34"
-            alt=""
-            decoding="async"
-          />
-        </span>
-        <span class="site-header__names">
-          <span class="site-header__brand-name">{brand}</span>
-          <span class="site-header__house">{audienceDescription}</span>
-        </span>
-      </a>
+      {
+        isShared ? (
+          <>
+            <a class="site-header__brand" href={studentHome} data-side-show="students">
+              <span class="site-header__mark" aria-hidden="true">
+                <img
+                  src={withBase('/images/brand/chabad-flame.png')}
+                  width="24"
+                  height="34"
+                  alt=""
+                  decoding="async"
+                />
+              </span>
+              <span class="site-header__names">
+                <span class="site-header__brand-name">{brand}</span>
+                <span class="site-header__house">Serving the University of Michigan</span>
+              </span>
+            </a>
+            <a class="site-header__brand" href={communityHome} data-side-show="community">
+              <span class="site-header__mark" aria-hidden="true">
+                <img
+                  src={withBase('/images/brand/chabad-flame.png')}
+                  width="24"
+                  height="34"
+                  alt=""
+                  decoding="async"
+                />
+              </span>
+              <span class="site-header__names">
+                <span class="site-header__brand-name">{brand}</span>
+                <span class="site-header__house">Serving the greater Ann Arbor community</span>
+              </span>
+            </a>
+          </>
+        ) : (
+          <a class="site-header__brand" href={homeHref}>
+            <span class="site-header__mark" aria-hidden="true">
+              <img
+                src={withBase('/images/brand/chabad-flame.png')}
+                width="24"
+                height="34"
+                alt=""
+                decoding="async"
+              />
+            </span>
+            <span class="site-header__names">
+              <span class="site-header__brand-name">{brand}</span>
+              <span class="site-header__house">{audienceDescription}</span>
+            </span>
+          </a>
+        )
+      }
 
       <div class="site-header__desktop-switcher">
         <AudienceSwitcher audience={audience} tone="light" />
       </div>
 
-      <nav class="site-header__nav site-header__nav--desktop" aria-label="Primary">
-        {
-          nav.map((item) => (
-            <a href={withBase(item.href)}>{item.label}</a>
-          ))
-        }
-      </nav>
+      {
+        isShared ? (
+          <>
+            <nav
+              class="site-header__nav site-header__nav--desktop"
+              aria-label="Primary"
+              data-side-show="students"
+            >
+              {studentNav.map((item) => (
+                <a href={withBase(item.href)}>{item.label}</a>
+              ))}
+            </nav>
+            <nav
+              class="site-header__nav site-header__nav--desktop"
+              aria-label="Primary"
+              data-side-show="community"
+            >
+              {communityNav.map((item) => (
+                <a href={withBase(item.href)}>{item.label}</a>
+              ))}
+            </nav>
+          </>
+        ) : (
+          <nav class="site-header__nav site-header__nav--desktop" aria-label="Primary">
+            {nav.map((item) => (
+              <a href={withBase(item.href)}>{item.label}</a>
+            ))}
+          </nav>
+        )
+      }
 
       <div class="site-header__actions">
         <a class="site-header__search" href={withBase('/search')}>Search</a>
@@ -75,49 +153,115 @@ const menuId = 'site-primary-menu';
       <AudienceSwitcher audience={audience} tone="light" />
     </div>
 
-    <div class="site-header__panel" id={menuId} hidden>
-      <a
-        class="site-header__panel-primary"
-        href={withBase(mobilePrimary.href)}
-      >
-        {mobilePrimary.label}
-      </a>
-      <nav class="site-header__nav site-header__nav--mobile" aria-label="Primary">
-        {
-          nav
-            .filter((item) => item.href !== mobilePrimary.href)
-            .map((item) => (
-              <a href={withBase(item.href)}>{item.label}</a>
-            ))
-        }
-      </nav>
-    </div>
+    {
+      isShared ? (
+        <>
+          <div class="site-header__panel" id={menuId} hidden data-side-show="students">
+            <a class="site-header__panel-primary" href={withBase(studentMobile.href)}>
+              {studentMobile.label}
+            </a>
+            <nav class="site-header__nav site-header__nav--mobile" aria-label="Primary">
+              {studentNav
+                .filter((item) => item.href !== studentMobile.href)
+                .map((item) => (
+                  <a href={withBase(item.href)}>{item.label}</a>
+                ))}
+            </nav>
+          </div>
+          <div
+            class="site-header__panel"
+            id="site-primary-menu-community"
+            hidden
+            data-side-show="community"
+          >
+            <a class="site-header__panel-primary" href={withBase(communityMobile.href)}>
+              {communityMobile.label}
+            </a>
+            <nav class="site-header__nav site-header__nav--mobile" aria-label="Primary">
+              {communityNav
+                .filter((item) => item.href !== communityMobile.href)
+                .map((item) => (
+                  <a href={withBase(item.href)}>{item.label}</a>
+                ))}
+            </nav>
+          </div>
+        </>
+      ) : (
+        <div class="site-header__panel" id={menuId} hidden>
+          <a
+            class="site-header__panel-primary"
+            href={withBase(mobilePrimary.href)}
+          >
+            {mobilePrimary.label}
+          </a>
+          <nav class="site-header__nav site-header__nav--mobile" aria-label="Primary">
+            {
+              nav
+                .filter((item) => item.href !== mobilePrimary.href)
+                .map((item) => (
+                  <a href={withBase(item.href)}>{item.label}</a>
+                ))
+            }
+          </nav>
+        </div>
+      )
+    }
   </div>
 </header>
 
 <script>
+  const side =
+    document.documentElement.getAttribute('data-side') === 'community'
+      ? 'community'
+      : 'students';
+  const pageAudience = document.documentElement.getAttribute('data-page-audience');
+
+  if (pageAudience === 'shared') {
+    document.querySelectorAll('[data-audience-choice]').forEach((link) => {
+      const choice = link.getAttribute('data-audience-choice');
+      const active = choice === side;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
   const btn = document.querySelector('[data-menu-toggle]');
-  const panel = document.getElementById('site-primary-menu');
   const label = document.querySelector('[data-menu-label]');
-  if (btn && panel && label) {
-    const setOpen = (open) => {
-      panel.hidden = !open;
-      panel.classList.toggle('is-open', open);
+  const panels = Array.from(document.querySelectorAll('.site-header__panel'));
+  const visiblePanel = () =>
+    panels.find((panel) => {
+      const show = panel.getAttribute('data-side-show');
+      return !show || show === side;
+    }) ?? panels[0];
+
+  if (btn && label && panels.length) {
+    const setOpen = (open: boolean) => {
+      panels.forEach((panel) => {
+        const show = panel.getAttribute('data-side-show');
+        const match = !show || show === side;
+        panel.hidden = !(open && match);
+        panel.classList.toggle('is-open', open && match);
+      });
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       label.textContent = open ? 'Close' : 'Menu';
+      const current = visiblePanel();
+      if (current) btn.setAttribute('aria-controls', current.id);
     };
 
     btn.addEventListener('click', () => {
-      setOpen(panel.hidden);
+      setOpen(visiblePanel()?.hidden ?? true);
     });
 
-    panel.addEventListener('click', (event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest('a')) setOpen(false);
+    panels.forEach((panel) => {
+      panel.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest('a')) setOpen(false);
+      });
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !panel.hidden) {
+      if (event.key === 'Escape' && panels.some((panel) => !panel.hidden)) {
         setOpen(false);
         btn.focus();
       }
@@ -137,12 +281,17 @@ const menuId = 'site-primary-menu';
     border-bottom: 1px solid var(--line);
   }
 
-  .site-header--students {
+  .site-header--students,
+  .site-header--shared {
     border-top: 3px solid var(--color-maize);
   }
 
   .site-header--community {
     border-top: 3px solid var(--color-lake);
+  }
+
+  :global(html[data-side='community']) .site-header--shared {
+    border-top-color: var(--color-lake);
   }
 
   .site-header__inner {
@@ -265,7 +414,8 @@ const menuId = 'site-primary-menu';
     transition: transform 200ms var(--ease);
   }
 
-  .site-header--community .site-header__nav a::after {
+  .site-header--community .site-header__nav a::after,
+  :global(html[data-side='community']) .site-header--shared .site-header__nav a::after {
     background: var(--color-lake);
   }
 
@@ -373,7 +523,8 @@ const menuId = 'site-primary-menu';
     box-shadow: inset 0 -3px 0 var(--color-maize);
   }
 
-  .site-header--community .site-header__panel-primary {
+  .site-header--community .site-header__panel-primary,
+  :global(html[data-side='community']) .site-header--shared .site-header__panel-primary {
     background: var(--color-lake-deep);
   }
 
@@ -396,6 +547,17 @@ const menuId = 'site-primary-menu';
 
   .site-header__nav--mobile a::after {
     display: none;
+  }
+
+  @media (max-width: 979px) {
+    .site-header__brand {
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .site-header__search {
+      display: none;
+    }
   }
 
   @media (max-width: 640px) {
@@ -437,6 +599,7 @@ const menuId = 'site-primary-menu';
     .site-header__nav--desktop {
       display: flex;
       flex: 1;
+      flex-wrap: nowrap;
       justify-content: center;
       width: auto;
     }

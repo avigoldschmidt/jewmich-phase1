@@ -28,7 +28,6 @@ export const FOOTER_GROUPS: { heading: string; links: NavItem[] }[] = [
     links: [
       { label: 'Find us', href: '/visit' },
       { label: 'Kosher', href: '/community/jewish-life#kosher-in-ann-arbor' },
-
       { label: 'Contact', href: '/contact' },
       { label: 'Candle lighting', href: '/candle-lighting' },
     ],

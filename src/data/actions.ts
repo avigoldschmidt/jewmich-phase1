@@ -287,9 +287,9 @@ export const actions = {
   },
   'happiness-course': {
     kind: 'link',
-    href: 'https://www.jewmich.com/happiness/',
+    href: 'https://www.jewmich.com/contact/',
     label: 'How Happiness Thinks',
-    note: 'Opens our registration form',
+    note: 'Contact us to ask about the current course',
   },
   'send-soup': {
     kind: 'link',

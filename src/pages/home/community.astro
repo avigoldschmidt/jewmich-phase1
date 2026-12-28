@@ -68,12 +68,11 @@ const events = (await getCollection('events')).filter(
       <h2 class="section-heading">What's on</h2>
       <p class="section-lede">
         Current community sign-ups. For service times,{' '}
-        <a href={withBase('/contact')}>contact us</a> until staff confirm a
-        published schedule.
+        <a href={withBase('/contact')}>contact us</a>.
       </p>
       <EventList
         events={events}
-        emptyMessage="Contact us for current community sign-ups and service times."
+        emptyMessage="No current community sign-ups are listed here."
       />
       <div class="cta-row" style="margin-top: 1.25rem;">
         <CtaLink href="/events" label="All events" variant="secondary" />

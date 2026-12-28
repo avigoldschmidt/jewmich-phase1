@@ -552,11 +552,7 @@ const communityMobile = primaryMobileLink('community');
   @media (max-width: 979px) {
     .site-header__brand {
       flex: 1 1 auto;
-      overflow: hidden;
-    }
-
-    .site-header__search {
-      display: none;
+      min-width: 0;
     }
   }
 
@@ -566,12 +562,18 @@ const communityMobile = primaryMobileLink('community');
       font-weight: 700;
       font-size: 0.75rem;
       letter-spacing: -0.025em;
+      white-space: normal;
     }
 
     .site-header__house {
       font-size: 0.55rem;
       letter-spacing: -0.02em;
       max-width: none;
+      white-space: normal;
+    }
+
+    .site-header__search {
+      padding: 0 0.3rem;
     }
   }
 

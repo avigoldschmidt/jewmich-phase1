@@ -89,37 +89,41 @@
 /signup2/         /newsletter  301
 /signup2          /newsletter  301
 
-# Retire → nearest useful page (staff sign-off)
-/login/           /home/students  301
-/login            /home/students  301
-/logout/          /home/students  301
-/logout           /home/students  301
-/myaccount/       /home/students  301
-/myaccount        /home/students  301
-/my-account/      /home/students  301
-/my-account       /home/students  301
-/forgotpassword/  /home/students  301
-/forgotpassword   /home/students  301
-/resetpassword/   /home/students  301
-/resetpassword    /home/students  301
+# Retire → host homepage so each domain keeps its audience
+/login/           /  301
+/login            /  301
+/logout/          /  301
+/logout           /  301
+/myaccount/       /  301
+/myaccount        /  301
+/my-account/      /  301
+/my-account       /  301
+/forgotpassword/  /  301
+/forgotpassword   /  301
+/resetpassword/   /  301
+/resetpassword    /  301
 /shop/            /community/jewish-life  301
 /shop             /community/jewish-life  301
-/success/         /home/students  301
-/success          /home/students  301
+/success/         /  301
+/success          /  301
 /success_birthright/ /students/trips  301
 /success_birthright  /students/trips  301
 /success_highholiday/ /students/holidays  301
 /success_highholiday  /students/holidays  301
 /success_shabbat/ /students/shabbat  301
 /success_shabbat  /students/shabbat  301
-/successredirect/ /home/students  301
-/successredirect  /home/students  301
+/successredirect/ /  301
+/successredirect  /  301
 
 # Host-aware homepage rewrites (Netlify; Cloudflare uses functions/_middleware.js)
 https://jewmich.com/              /home/students   200!
 https://www.jewmich.com/          /home/students   200!
+http://jewmich.com/               /home/students   200!
+http://www.jewmich.com/           /home/students   200!
 https://chabadannarbor.com/       /home/community  200!
 https://www.chabadannarbor.com/   /home/community  200!
+http://chabadannarbor.com/        /home/community  200!
+http://www.chabadannarbor.com/    /home/community  200!
 
 # NEVER redirect (documented; listed so editors do not add them):
 # /shabbat/ /highholidayregister/ /highholidayregistercom/ /sukkot/

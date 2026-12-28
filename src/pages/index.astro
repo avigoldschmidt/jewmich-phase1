@@ -5,6 +5,42 @@ import { withBase } from '../lib/paths';
  * Local / preview fallback. Production host rewrites send apex `/`:
  * - JewMich.com → /home/students
  * - ChabadAnnArbor.com → /home/community
+ *
+ * If a host rewrite is missing, this page still sends each production
+ * domain to the matching home. GitHub Pages and unknown hosts stay on
+ * the students home.
  */
-return Astro.redirect(withBase('/home/students'));
+const studentsHome = withBase('/home/students');
+const communityHome = withBase('/home/community');
 ---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chabad House of Ann Arbor</title>
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ studentsHome, communityHome }}>
+      (function () {
+        var host = (location.hostname || '').toLowerCase();
+        var target =
+          host === 'chabadannarbor.com' || host === 'www.chabadannarbor.com'
+            ? communityHome
+            : studentsHome;
+        location.replace(target);
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${studentsHome}`} />
+    </noscript>
+    <link rel="canonical" href={studentsHome} />
+  </head>
+  <body>
+    <p>
+      <a href={studentsHome}>Chabad at Michigan</a>
+      ·
+      <a href={communityHome}>Chabad Ann Arbor</a>
+    </p>
+  </body>
+</html>

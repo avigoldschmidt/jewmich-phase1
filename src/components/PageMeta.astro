@@ -1,19 +1,31 @@
 ---
+import type { Audience } from '../lib/nav';
+import { SITE } from '../lib/nav';
 import { withBase } from '../lib/paths';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  audience?: Audience;
 }
 
-const { title, description, canonicalPath } = Astro.props;
+const { title, description, canonicalPath, audience } = Astro.props;
 const siteName = 'Chabad House of Ann Arbor';
 const fullTitle = title.includes('Chabad')
   ? title
   : `${title} · ${siteName}`;
+const previewHost = Boolean(
+  Astro.site?.hostname && Astro.site.hostname.endsWith('github.io'),
+);
+let canonicalOrigin = Astro.site;
+if (!previewHost && (audience === 'community' || audience === 'youth')) {
+  canonicalOrigin = new URL(SITE.domains.community);
+} else if (!previewHost && audience === 'students') {
+  canonicalOrigin = new URL(SITE.domains.students);
+}
 const canonical = canonicalPath
-  ? new URL(withBase(canonicalPath), Astro.site).href
+  ? new URL(withBase(canonicalPath), canonicalOrigin).href
   : Astro.url.href;
 ---
 

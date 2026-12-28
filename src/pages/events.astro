@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventList from '../components/EventList.astro';
-import ActionPanel from '../components/ActionPanel.astro';
 import Prose from '../components/Prose.astro';
+import { withBase } from '../lib/paths';
 import { getCollection } from 'astro:content';
 import { loadPage } from '../lib/content';
 
@@ -37,15 +37,21 @@ const community = all.filter((e) => e.data.audience === 'community' || e.data.au
         </section>
         <section>
           <h2 class="section-heading">For community</h2>
-          <EventList events={community} />
+          <EventList
+            events={community}
+            emptyMessage="No current community sign-ups are listed here."
+          />
         </section>
       </div>
 
       <div style="margin-top: 2rem;" data-reveal>
         <h2 class="section-heading">Ticketed registration</h2>
-        <ActionPanel id="events-zeffy" heading="Current Zeffy event" />
-        <ActionPanel id="event-register-zeffy" heading="Event register via Zeffy" />
-        <ActionPanel id="early-move-in" heading="Early move-in" />
+        <p>
+          Seasonal ticketed forms appear here when registration is open. Past
+          Seders, early move-in, and dated Zeffy events are closed — use the
+          program pages, or <a href={withBase('/contact')}>contact us</a> for the current
+          sign-up.
+        </p>
       </div>
     </div>
   </section>

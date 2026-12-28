@@ -11,7 +11,11 @@ interface Props {
 
 const { audience, compact = false, tone = 'dark' } = Astro.props;
 const current =
-  audience === 'community' || audience === 'youth' ? 'community' : 'students';
+  audience === 'shared'
+    ? null
+    : audience === 'community' || audience === 'youth'
+      ? 'community'
+      : 'students';
 ---
 
 <nav
@@ -28,6 +32,7 @@ const current =
       current === 'students' && 'is-active',
     ]}
     href={withBase(SITE.homes.students)}
+    data-audience-choice="students"
     aria-current={current === 'students' ? 'page' : undefined}
   >
     Students
@@ -38,6 +43,7 @@ const current =
       current === 'community' && 'is-active',
     ]}
     href={withBase(SITE.homes.community)}
+    data-audience-choice="community"
     aria-current={current === 'community' ? 'page' : undefined}
   >
     Community

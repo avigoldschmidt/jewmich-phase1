@@ -75,6 +75,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+:target {
+  scroll-margin-top: 6.5rem;
 }
 
 body {
@@ -155,6 +160,12 @@ p {
 
 .site-main {
   flex: 1;
+}
+
+/* Shared pages keep the visitor's last audience chrome. */
+html[data-side='community'] [data-side-show='students'],
+html:not([data-side='community']) [data-side-show='community'] {
+  display: none !important;
 }
 
 .container {

@@ -26,8 +26,50 @@ const { title, description, audience, canonicalPath } = Astro.props;
       title={title}
       description={description}
       canonicalPath={canonicalPath}
+      audience={audience}
     />
     <slot name="head" />
+    <script is:inline define:vars={{ pageAudience: audience }}>
+      (function () {
+        var page = pageAudience;
+        var stored = null;
+        try {
+          stored = sessionStorage.getItem('jm-audience');
+        } catch (e) {}
+        var host = (location.hostname || '').toLowerCase();
+        var hostSide =
+          host === 'chabadannarbor.com' || host === 'www.chabadannarbor.com'
+            ? 'community'
+            : host === 'jewmich.com' || host === 'www.jewmich.com'
+              ? 'students'
+              : null;
+        var side = 'students';
+        if (page === 'community' || page === 'youth') side = 'community';
+        else if (page === 'students') side = 'students';
+        else if (stored === 'community' || stored === 'students') side = stored;
+        else if (hostSide) side = hostSide;
+        document.documentElement.setAttribute('data-side', side);
+        document.documentElement.setAttribute('data-page-audience', page);
+        if (page === 'students' || page === 'community' || page === 'youth') {
+          try {
+            sessionStorage.setItem('jm-audience', side);
+          } catch (e) {}
+        }
+        if (page === 'shared' && hostSide) {
+          var origin =
+            hostSide === 'community'
+              ? 'https://www.chabadannarbor.com'
+              : 'https://www.jewmich.com';
+          var canon = document.querySelector('link[rel="canonical"]');
+          var og = document.querySelector('meta[property="og:url"]');
+          if (canon && canon.href) {
+            var canonUrl = new URL(canon.href);
+            canon.href = origin + canonUrl.pathname + canonUrl.search + canonUrl.hash;
+          }
+          if (og) og.setAttribute('content', canon ? canon.href : origin);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div class="site-shell">

@@ -2,6 +2,7 @@
 import ContentPage from '../../layouts/ContentPage.astro';
 import ActionPanel from '../../components/ActionPanel.astro';
 import { loadPage } from '../../lib/content';
+import { withBase } from '../../lib/paths';
 
 const { entry, Content } = await loadPage('students', 'holidays');
 const { title, description, audience, actions } = entry.data;
@@ -11,7 +12,7 @@ const { title, description, audience, actions } = entry.data;
   title={title}
   description={description}
   audience={audience}
-  actions={actions}
+  actions={actions?.slice(0, 1)}
   canonicalPath="/students/holidays"
 >
   <Content />
@@ -21,6 +22,10 @@ const { title, description, audience, actions } = entry.data;
     <ActionPanel id="latke-fest" heading="Latke Fest" />
     <ActionPanel id="mega-challah-bake" heading="Mega Challah Bake" />
     <ActionPanel id="purim-gift" heading="Purim gift service" />
-    <ActionPanel id="student-passover-seder" heading="Student Passover seder" />
+    <p>
+      Student Passover registration opens seasonally. When the current seder
+      form is available, it will appear here — or <a href={withBase('/contact')}>contact us</a> to
+      reserve.
+    </p>
   </Fragment>
 </ContentPage>

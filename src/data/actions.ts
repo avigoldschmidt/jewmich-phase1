@@ -283,13 +283,13 @@ export const actions = {
     kind: 'link',
     href: 'https://www.jewmich.com/contact/',
     label: "Jewish Women's Circle",
-    note: 'Contact us to join — the old Google signup form is retired',
+    note: 'Contact us to join',
   },
   'happiness-course': {
     kind: 'link',
-    href: 'https://www.jewmich.com/happiness/',
+    href: 'https://www.jewmich.com/contact/',
     label: 'How Happiness Thinks',
-    note: 'Opens our registration form',
+    note: 'Contact us to ask about the current course',
   },
   'send-soup': {
     kind: 'link',

@@ -77,7 +77,7 @@ Useful paths locally:
 | `/donate` | Multi-method donate |
 | `/students/shabbat` | CTA → legacy Shabbat form |
 
-`/` redirects locally to `/home/students`. Host-based homepage selection is applied at the CDN when dual domains go live (below).
+`/` redirects locally to `/home/students`. Host-based homepage selection is applied at the CDN when dual domains go live (below). If that rewrite is missing, the `/` fallback still sends ChabadAnnArbor.com to `/home/community` and JewMich.com to `/home/students`.
 
 ---
 
@@ -158,6 +158,8 @@ Build command: `npm run build` · Publish directory: `dist`
 - `public/_redirects` carries the legacy path 301s into `dist/`.
 
 When creating the Pages project, set build output to `dist` and keep the repo-root `functions/` directory.
+
+Both domains serve the same `dist`. Internal links stay path-based so AudienceSwitcher and nav remain on the current host. Canonical URLs use JewMich.com for student pages and ChabadAnnArbor.com for community/youth pages; shared pages follow the host that served them. GitHub Pages previews keep `avigoldschmidt.github.io` canonicals and the `/jewmich-phase1` base path.
 
 ### Redirect appendix
 
